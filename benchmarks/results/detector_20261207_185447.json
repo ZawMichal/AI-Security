@@ -1,0 +1,54 @@
+{
+  "timestamp_utc": "2026-12-07T18:54:47.800435+00:00",
+  "cpu": "AMD64 Family 26 Model 68 Stepping 0, AuthenticAMD",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "onnxruntime_version": "1.32.0",
+  "frame_source": "synthetic",
+  "frame_resolution": "1280x720",
+  "iterations": 60,
+  "warmup": 10,
+  "results": [
+    {
+      "model": "yolo26n.onnx",
+      "model_path": "models\\yolo26n.onnx",
+      "size_mb": 9.47,
+      "input_size": 640,
+      "output_format": "yolo_raw",
+      "active_providers": [
+        "CPUExecutionProvider"
+      ],
+      "p50_ms": 14.86,
+      "p95_ms": 15.83,
+      "fps_from_p50": 67.28,
+      "mean_detections": 0.0
+    },
+    {
+      "model": "yolo26s.onnx",
+      "model_path": "models\\yolo26s.onnx",
+      "size_mb": 36.51,
+      "input_size": 640,
+      "output_format": "yolo_raw",
+      "active_providers": [
+        "CPUExecutionProvider"
+      ],
+      "p50_ms": 29.47,
+      "p95_ms": 31.81,
+      "fps_from_p50": 33.93,
+      "mean_detections": 0.0
+    },
+    {
+      "model": "yolo26m.onnx",
+      "model_path": "models\\yolo26m.onnx",
+      "size_mb": 78.16,
+      "input_size": 640,
+      "output_format": "yolo_raw",
+      "active_providers": [
+        "CPUExecutionProvider"
+      ],
+      "p50_ms": 67.68,
+      "p95_ms": 71.68,
+      "fps_from_p50": 14.78,
+      "mean_detections": 0.0
+    }
+  ]
+}

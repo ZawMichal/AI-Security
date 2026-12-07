@@ -1,0 +1,38 @@
+profile: dev
+
+# Starts cleanly with ZERO cameras auto-connected.
+# Use "+ Add Camera" in the UI to pick your exact USB webcam, phone camera, RTSP stream, or demo feed.
+cameras: []
+
+detector:
+  kind: onnx
+  model_path: models/yolo26m.onnx
+  output_format: auto
+  confidence_threshold: 0.35
+  nms_iou_threshold: 0.45
+  input_size: 640
+  providers:
+    - DmlExecutionProvider
+    - CUDAExecutionProvider
+    - OpenVINOExecutionProvider
+    - CPUExecutionProvider
+
+tracker:
+  iou_threshold: 0.3
+  max_age_frames: 10
+  min_hits: 2
+
+storage:
+  db_path: data/multi_ai_sec.db
+  alert_retention_days: 30
+  embedding_retention_days: 365
+  embedding_key_env: AI_SEC_EMBEDDING_KEY
+
+alerts:
+  zone_entry_cooldown_s: 30.0
+
+api:
+  host: 127.0.0.1
+  port: 8000
+  preview_jpeg_quality: 80
+  preview_max_width: 960

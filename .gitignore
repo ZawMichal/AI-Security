@@ -1,0 +1,40 @@
+# Python environments & caches
+.venv/
+.venv-export/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+dist/
+build/
+*.egg-info/
+
+# Secrets & environment files
+.env
+.env.*
+*.pem
+*.key
+
+# Local data, databases, recordings, and model weights
+data/
+models/
+*.onnx
+*.pt
+*.pth
+*.mp4
+*.avi
+*.mkv
+*.db
+*.db-wal
+*.db-shm
+
+# Frontend build artifacts
+frontend/node_modules/
+frontend/dist/
+*.tsbuildinfo
+
+# Raw benchmark dumps
+benchmarks/results/*.raw

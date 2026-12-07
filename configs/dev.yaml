@@ -1,0 +1,82 @@
+profile: dev
+
+cameras:
+  - camera_id: sim-cam-1
+    name: Synthetic Entrance
+    enabled: true
+    source_type: synthetic
+    target_fps: 12.0
+    width: 640
+    height: 480
+    queue_size: 2
+    seed: 42
+    synthetic_targets: 2
+
+  - camera_id: sim-cam-2
+    name: Synthetic Hallway
+    enabled: true
+    source_type: synthetic
+    target_fps: 10.0
+    width: 640
+    height: 480
+    queue_size: 2
+    seed: 99
+    synthetic_targets: 3
+
+  # Example Windows USB webcam (DirectShow):
+  # - camera_id: usb-cam-0
+  #   name: Local USB Webcam
+  #   enabled: false
+  #   source_type: usb
+  #   device_index: 0
+  #   backend: dshow
+  #   target_fps: 15.0
+  #   width: 1280
+  #   height: 720
+  #   queue_size: 2
+
+  # Example RTSP IP camera:
+  # - camera_id: rtsp-front
+  #   name: Front Gate RTSP
+  #   enabled: false
+  #   source_type: rtsp
+  #   uri: rtsp://user:password@192.168.1.50:554/stream1
+  #   target_fps: 10.0
+  #   queue_size: 2
+
+detector:
+  kind: mock
+  confidence_threshold: 0.35
+  nms_iou_threshold: 0.45
+  input_size: 640
+  providers:
+    - DmlExecutionProvider
+    - CUDAExecutionProvider
+    - OpenVINOExecutionProvider
+    - CPUExecutionProvider
+
+tracker:
+  iou_threshold: 0.3
+  max_age_frames: 10
+  min_hits: 2
+
+storage:
+  db_path: data/multi_ai_sec.db
+  alert_retention_days: 30
+  embedding_retention_days: 365
+  embedding_key_env: AI_SEC_EMBEDDING_KEY
+
+boost_budget:
+  max_concurrent_boosted_cameras: 1
+  max_boost_fps: 20.0
+  boost_ttl_s: 15.0
+  cooldown_s: 30.0
+
+alerts:
+  zone_entry_cooldown_s: 30.0
+
+api:
+  host: 127.0.0.1
+  port: 8000
+  preview_jpeg_quality: 80
+  preview_max_width: 960
